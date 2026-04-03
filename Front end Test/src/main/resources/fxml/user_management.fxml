@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controller.UserController"
+           stylesheets="@../css/styles.css">
+
+    <VBox spacing="15" alignment="CENTER">
+
+        <!-- Back Button -->
+        <HBox alignment="CENTER_LEFT">
+            <Button text="← Back" onAction="#goBack" styleClass="back-btn"/>
+        </HBox>
+
+        <!-- Main Card -->
+        <VBox styleClass="card" spacing="15">
+
+            <Label text="User Management" styleClass="title"/>
+
+            <!-- USER TABLE -->
+            <TableView fx:id="userTable" prefHeight="200">
+
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="usernameColumn" text="Username" prefWidth="150"/>
+                    <TableColumn fx:id="roleColumn" text="Role" prefWidth="100"/>
+                </columns>
+
+            </TableView>
+
+            <!-- INPUT FORM -->
+            <TextField fx:id="usernameField" promptText="Username"/>
+            <PasswordField fx:id="passwordField" promptText="Password"/>
+
+            <ChoiceBox fx:id="roleChoice"/>
+
+            <!-- ACTION BUTTONS -->
+            <HBox spacing="10">
+                <Button text="Add User" onAction="#addUser"/>
+                <Button text="Refresh" onAction="#loadUsers"/>
+            </HBox>
+
+            <Label fx:id="messageLabel"/>
+
+        </VBox>
+
+    </VBox>
+
+</StackPane>
