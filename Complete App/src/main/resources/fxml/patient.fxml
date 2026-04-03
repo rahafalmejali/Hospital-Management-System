@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<StackPane stylesheets="@../css/styles.css"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controller.PatientController">
+
+    <VBox spacing="15" alignment="CENTER">
+
+        <HBox alignment="CENTER_LEFT">
+            <Button text="← Back" onAction="#goBack" styleClass="back-btn"/>
+        </HBox>
+
+        <VBox styleClass="card" spacing="15">
+
+            <Label text="Patient Management" styleClass="title"/>
+
+            <TableView fx:id="patientTable" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID"/>
+                    <TableColumn fx:id="nameColumn" text="Name"/>
+                    <TableColumn fx:id="ageColumn" text="Age"/>
+                </columns>
+            </TableView>
+
+            <TextField fx:id="nameField" promptText="Name"/>
+            <TextField fx:id="ageField" promptText="Age"/>
+            <TextField fx:id="medicalDataField" promptText="Medical Info"/>
+
+            <HBox spacing="10">
+                <Button text="Add" onAction="#addPatient"/>
+                <Button text="Update" onAction="#updatePatient"/>
+                <Button text="Refresh" onAction="#loadPatients"/>
+            </HBox>
+
+            <Label fx:id="messageLabel"/>
+
+        </VBox>
+
+    </VBox>
+
+</StackPane>

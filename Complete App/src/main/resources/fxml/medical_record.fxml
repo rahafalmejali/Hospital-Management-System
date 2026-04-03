@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?> -->
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controller.MedicalRecordController"
+           stylesheets="@../css/styles.css">
+
+    <VBox spacing="15" alignment="CENTER">
+
+        <HBox alignment="CENTER_LEFT">
+            <Button text="← Back" onAction="#goBack" styleClass="back-btn"/>
+        </HBox>
+
+        <VBox styleClass="card" spacing="15">
+
+            <Label text="Medical Records" styleClass="title"/>
+
+            <TextField fx:id="patientIdField" promptText="Patient ID"/>
+            <TextField fx:id="diagnosisField" promptText="Diagnosis"/>
+            <TextField fx:id="treatmentField" promptText="Treatment"/>
+
+            <Button text="Add Record" onAction="#addRecord"/>
+
+            <Label fx:id="messageLabel"/>
+
+        </VBox>
+
+    </VBox>
+
+</StackPane>
